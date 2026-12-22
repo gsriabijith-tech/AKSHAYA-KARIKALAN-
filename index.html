@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff79a8">
+<title>A Little Birthday Wonderland 🎂</title>
+<style>
+:root{--pink:#ff79a8;--purple:#9b7bff;--yellow:#ffe27a;--ink:#49364f;--cream:#fff9f2}
+*{box-sizing:border-box}body{margin:0;font-family:ui-rounded,"Trebuchet MS",system-ui,sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff0f6,#f2edff 55%,#fff8dc);min-height:100vh}
+button{font:inherit;cursor:pointer;border:0}.top{position:sticky;top:0;z-index:5;background:#fff9f2dc;backdrop-filter:blur(12px);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff}
+.brand{font-weight:900;color:#ed6096}.nav{display:flex;gap:6px;flex-wrap:wrap}.nav button,.small{background:#fff;border:1px solid #f4d9e6;color:var(--ink);padding:9px 12px;border-radius:999px;font-weight:700}.nav button.active{background:var(--pink);color:white}
+main{max-width:920px;margin:auto;padding:30px 18px 70px}.page{display:none;animation:pop .35s ease}.page.active{display:block}@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hero{text-align:center;padding:50px 18px 35px;background:#ffffffa8;border:2px solid white;border-radius:34px;box-shadow:0 18px 55px #9b7bff20;position:relative;overflow:hidden}
+.kicker{letter-spacing:3px;text-transform:uppercase;font-size:.75rem;font-weight:900;color:#b06bb2}.hero h1{font-size:clamp(2.5rem,8vw,5.3rem);line-height:1.02;margin:15px 0;color:#ed6096}.hero p{font-size:1.1rem;max-width:550px;margin:15px auto 25px;line-height:1.7}.cake{font-size:5rem;filter:drop-shadow(0 8px 0 #ffb7ce)}
+.primary{background:linear-gradient(100deg,#ff79a8,#a486ff);color:white;padding:13px 22px;border-radius:999px;font-weight:900;box-shadow:0 8px 20px #ed609640}.primary:hover{transform:translateY(-2px)}
+h2{text-align:center;font-size:2rem;color:#a16bc1;margin:8px 0 12px}.sub{text-align:center;line-height:1.7;margin:0 auto 24px;max-width:620px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}.card{background:#ffffffc9;border:2px solid white;border-radius:24px;padding:20px;box-shadow:0 10px 30px #9b7bff12}.card .emoji{font-size:2rem}.card h3{margin:8px 0;color:#ed6096}.card p{line-height:1.6;margin:0}
+.photo{border:2px dashed #e7a6c7;border-radius:20px;min-height:170px;display:grid;place-items:center;text-align:center;padding:12px;background:#fff9fd;overflow:hidden}.photo img{width:100%;height:220px;object-fit:cover;border-radius:14px}.photo input{max-width:100%;margin-top:10px}
+.letter{max-width:680px;margin:auto;background:#fffdf8;border:2px solid #fff;padding:clamp(22px,5vw,42px);border-radius:12px 28px 12px 28px;box-shadow:0 15px 40px #8c6caa20;line-height:1.9;white-space:pre-wrap}
+.surprise{max-width:600px;margin:18px auto;text-align:center;background:#fff;border:2px solid white;border-radius:28px;padding:28px}.hidden{display:none}.gift{font-size:5rem;cursor:pointer;transition:.2s}.gift:hover{transform:rotate(-8deg) scale(1.08)}
+.controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0}.tiny{font-size:.85rem;color:#806d83;text-align:center;margin-top:30px}
+footer{text-align:center;color:#9a829a;padding:25px}
+.float{position:fixed;pointer-events:none;z-index:0;opacity:.5;animation:drift 8s ease-in-out infinite}@keyframes drift{50%{transform:translateY(-20px) rotate(15deg)}}
+@media(max-width:600px){.top{align-items:flex-start;gap:8px;flex-direction:column}.nav{width:100%}.nav button{font-size:.8rem;padding:8px 10px}.hero{padding-top:35px}}
+</style>
+</head>
+<body>
+<div class="float" style="top:18%;left:5%;font-size:25px">🌼</div><div class="float" style="top:55%;right:5%;font-size:28px;animation-delay:2s">💖</div>
+<header class="top"><div class="brand">✿ Birthday Wonderland</div><nav class="nav">
+<button class="active" data-page="home">Home</button><button data-page="memories">Memories</button><button data-page="letter">A Letter</button><button data-page="surprise">Surprise</button>
+</nav></header>
+<main>
+<section class="page active" id="home">
+<div class="hero"><div class="cake">🎂</div><div class="kicker">A little world made just for you</div>
+<h1>Happy Birthday,<br><span id="heroName">Sunshine</span>! 🎉</h1>
+<p>Today is all about celebrating you — your smile, your kindness, and all the little things that make you wonderfully you.</p>
+<button class="primary" onclick="showPage('memories')">Let's begin the magic ✨</button></div>
+<div class="grid" style="margin-top:18px"><div class="card"><div class="emoji">🦋</div><h3>More smiles</h3><p>May your days be filled with happy little moments.</p></div><div class="card"><div class="emoji">🌈</div><h3>Big dreams</h3><p>Here's to new adventures and beautiful beginnings.</p></div><div class="card"><div class="emoji">🍓</div><h3>Sweet memories</h3><p>May the year ahead be as lovely as you are.</p></div></div>
+</section>
+<section class="page" id="memories"><h2>Our little memory wall 📸</h2><p class="sub">Add your favourite photos below. Tap a box to choose a picture from your device.</p>
+<div class="grid">
+<div class="card"><div class="photo" id="slot1">📷<br>Memory one<br><input type="file" accept="image/*" onchange="loadPhoto(event,'slot1')"></div><h3>That moment ✨</h3></div>
+<div class="card"><div class="photo" id="slot2">📷<br>Memory two<br><input type="file" accept="image/*" onchange="loadPhoto(event,'slot2')"></div><h3>One to remember 💗</h3></div>
+<div class="card"><div class="photo" id="slot3">📷<br>Memory three<br><input type="file" accept="image/*" onchange="loadPhoto(event,'slot3')"></div><h3>Pure happiness 🌷</h3></div>
+</div><div class="controls"><button class="primary" onclick="showPage('letter')">Next: a little letter 💌</button></div></section>
+<section class="page" id="letter"><h2>A little letter for you 💌</h2><p class="sub">A few words from the heart. Edit this message to make it yours.</p>
+<div class="letter" id="letterText">Dear Sunshine,
+
+Happy Birthday! I hope today reminds you how special you are and how much happiness you bring to the people around you.
+
+Thank you for all the laughs, the memories, and the little moments that become big memories. I hope this new chapter brings you peace, exciting adventures, good health, and everything you've been wishing for.
+
+Keep being your wonderful self. The world is brighter with you in it.
+
+With lots of birthday wishes,
+Your friend 💗</div>
+<div class="controls"><button class="small" onclick="editLetter()">Edit letter ✏️</button><button class="primary" onclick="showPage('surprise')">One last surprise 🎁</button></div></section>
+<section class="page" id="surprise"><h2>There's one more thing… 🎁</h2><p class="sub">A tiny birthday surprise is waiting. Tap the gift!</p>
+<div class="surprise"><div class="gift" onclick="openGift()">🎁</div><h3 id="giftTitle">For someone wonderful</h3><p id="giftMessage">A little surprise, wrapped with lots of good wishes.</p><div id="confetti" style="font-size:2rem" class="hidden">🎊🎉🌸💖🎊</div></div>
+<div class="controls"><button class="small" onclick="showPage('home')">↶ Start again</button></div></section>
+<p class="tiny">Made with 💗, confetti, and a little bit of magic.</p>
+</main><footer>Have the happiest birthday! 🌟</footer>
+<audio id="music" loop></audio>
+<script>
+const pages=['home','memories','letter','surprise'];
+function showPage(id){pages.forEach(p=>document.getElementById(p).classList.toggle('active',p===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function loadPhoto(e,id){const file=e.target.files[0];if(!file)return;const box=document.getElementById(id);const old=box.querySelector('img');if(old)old.remove();const img=document.createElement('img');img.src=URL.createObjectURL(file);box.prepend(img)}
+function editLetter(){const el=document.getElementById('letterText');const updated=prompt('Edit your birthday letter:',el.textContent);if(updated!==null)el.textContent=updated}
+let opened=false;function openGift(){if(opened)return;opened=true;document.querySelector('.gift').textContent='💝';document.getElementById('giftTitle').textContent='You deserve all the happiness!';document.getElementById('giftMessage').textContent='May every little wish find its way to you. Keep shining, keep smiling, and have the most magical year ahead!';document.getElementById('confetti').classList.remove('hidden');}
+const audio=document.getElementById('music');
+function chooseMusic(){const input=document.createElement('input');input.type='file';input.accept='audio/*';input.onchange=()=>{const f=input.files[0];if(f){audio.src=URL.createObjectURL(f);audio.play().catch(()=>alert('Tap the music button once more to start playback.'));}};input.click()}
+const musicBtn=document.createElement('button');musicBtn.className='small';musicBtn.textContent='♫ Add your music';musicBtn.onclick=chooseMusic;document.querySelector('.top').appendChild(musicBtn);
+const name=prompt('Who is this birthday website for? Enter their name:');if(name&&name.trim()){document.getElementById('heroName').textContent=name.trim();document.title='Happy Birthday, '+name.trim()+'!'}
+</script></body></html>
